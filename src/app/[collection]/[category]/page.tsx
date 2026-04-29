@@ -34,7 +34,7 @@ export default async function CategoryPage({
       <section className="grid gap-5 lg:grid-cols-[1fr_1fr]">
         <div className="surface-card p-8 lg:p-10">
           <p className="kicker">{collectionMeta[collection].title}</p>
-          <h1 className="headline mt-5 text-5xl">{decodedCategory}</h1>
+          <h1 className="headline mt-5 text-4xl sm:text-5xl">{decodedCategory}</h1>
         </div>
         <div className="surface-card p-8 lg:p-10">
           <p className="kicker">Collection Note</p>
@@ -44,7 +44,7 @@ export default async function CategoryPage({
         </div>
       </section>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-soft)]">
           {items.length} styles
         </p>
@@ -56,7 +56,7 @@ export default async function CategoryPage({
         </Link>
       </div>
 
-      <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {items.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

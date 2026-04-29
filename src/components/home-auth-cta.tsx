@@ -11,9 +11,8 @@ export function HomeAuthCta() {
   }
 
   return (
-    <Link href="/signup" className="btn-light">
-      Create Account
+    <Link href="/login" className="btn-light">
+      Sign In
     </Link>
   );
 }
-

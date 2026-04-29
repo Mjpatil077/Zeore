@@ -55,8 +55,12 @@ a {
   margin-right: auto;
   width: 100%;
   max-width: 1280px;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+img {
+  max-width: 100%;
 }
 
 .kicker {
@@ -121,6 +125,16 @@ a {
   color: #ffffff;
 }
 
+@media (max-width: 639px) {
+  .btn-dark,
+  .btn-light {
+    width: 100%;
+    padding: 0.78rem 1.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+}
+
 .grid-backdrop {
   background-image: linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
@@ -131,5 +145,21 @@ a {
   .page-shell {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
   }
 }

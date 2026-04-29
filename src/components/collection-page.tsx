@@ -19,12 +19,12 @@ export function CollectionPage({ collection }: { collection: CollectionKey }) {
   const featuredProducts = collectionProducts.slice(0, 8);
 
   return (
-    <div className="page-shell space-y-10 py-10">
+    <div className="page-shell space-y-8 py-8 sm:space-y-10 sm:py-10">
       <section className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
-        <div className="surface-card p-8 lg:p-10">
+        <div className="surface-card p-6 sm:p-8 lg:p-10">
           <p className="kicker">{meta.title}</p>
-          <h1 className="headline mt-4 text-6xl">{meta.title} Edit</h1>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-soft)]">
+          <h1 className="headline mt-4 text-[2.7rem] sm:text-6xl">{meta.title} Edit</h1>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-soft)] sm:text-sm">
             TREND FIRST | CLEAN SHAPE
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -38,8 +38,8 @@ export function CollectionPage({ collection }: { collection: CollectionKey }) {
             </div>
           </div>
         </div>
-        <div className="surface-card p-4">
-          <div className="relative min-h-[340px] overflow-hidden rounded-2xl bg-[var(--surface-soft)]">
+        <div className="surface-card p-3 sm:p-4">
+          <div className="relative min-h-[240px] overflow-hidden rounded-2xl bg-[var(--surface-soft)] sm:min-h-[340px]">
             {heroImage ? (
               <Image src={heroImage} alt={`${meta.title} featured`} fill className="object-cover" />
             ) : null}
@@ -51,13 +51,13 @@ export function CollectionPage({ collection }: { collection: CollectionKey }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="kicker">Categories</p>
-            <h2 className="headline mt-2 text-4xl">Explore by type</h2>
+            <h2 className="headline mt-2 text-[2rem] sm:text-4xl">Explore by type</h2>
           </div>
           <p className="hidden max-w-sm text-right text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--text-soft)] lg:block">
             QUICK NAVIGATION
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {categoryCounts.map((entry) => (
             <CategoryCard
               key={entry.category}
@@ -71,7 +71,7 @@ export function CollectionPage({ collection }: { collection: CollectionKey }) {
 
       <section className="space-y-5">
         <p className="kicker">Products</p>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

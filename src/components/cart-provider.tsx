@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { products } from "@/lib/catalog";
+import { useAuth } from "@/components/auth-provider";
 
 type CartItem = {
   productId: string;
@@ -27,79 +21,141 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const STORAGE_KEY = "zeore-cart";
-
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() => {
-    if (typeof window === "undefined") {
-      return [];
-    }
-
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return [];
-    }
-
-    try {
-      return JSON.parse(raw) as CartItem[];
-    } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-      return [];
-    }
-  });
+  const { user, loading } = useAuth();
+  const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+    if (loading) {
+      return;
+    }
 
-  const value = useMemo(() => {
-    const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-    const subtotal = items.reduce((sum, item) => {
-      const product = products.find((entry) => entry.id === item.productId);
-      return sum + (product?.price ?? 0) * item.quantity;
-    }, 0);
+    let cancelled = false;
 
-    return {
-      items,
-      itemCount,
-      subtotal,
-      addItem(productId: string) {
-        setItems((current) => {
-          const existing = current.find((item) => item.productId === productId);
-          if (existing) {
-            return current.map((item) =>
-              item.productId === productId
-                ? { ...item, quantity: item.quantity + 1 }
-                : item,
-            );
+    async function loadCart() {
+      if (!user) {
+        if (!cancelled) {
+          setItems([]);
+        }
+        return;
+      }
+
+      setItems([]);
+
+      const response = await fetch("/api/cart", {
+        credentials: "include",
+        cache: "no-store",
+      });
+
+      if (!response.ok || cancelled) {
+        if (!cancelled) {
+          setItems([]);
+        }
+        return;
+      }
+
+      const data = (await response.json()) as { items: CartItem[] };
+      if (!cancelled) {
+        setItems(data.items ?? []);
+      }
+    }
+
+    void loadCart();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, user]);
+
+  async function persistCart(nextItems: CartItem[], previousItems: CartItem[]) {
+    if (!user) {
+      return;
+    }
+
+    setItems(nextItems);
+
+    const response = await fetch("/api/cart", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({ items: nextItems }),
+    });
+
+    if (!response.ok) {
+      setItems(previousItems);
+    }
+  }
+
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => {
+    const product = products.find((entry) => entry.id === item.productId);
+    return sum + (product?.price ?? 0) * item.quantity;
+  }, 0);
+
+  return (
+    <CartContext.Provider
+      value={{
+        items,
+        itemCount,
+        subtotal,
+        addItem(productId: string) {
+          if (!user) {
+            return;
           }
 
-          return [...current, { productId, quantity: 1 }];
-        });
-      },
-      updateItem(productId: string, quantity: number) {
-        setItems((current) =>
-          current.flatMap((item) => {
+          const existing = items.find((item) => item.productId === productId);
+          const nextItems = existing
+            ? items.map((item) =>
+                item.productId === productId
+                  ? { ...item, quantity: item.quantity + 1 }
+                  : item,
+              )
+            : [...items, { productId, quantity: 1 }];
+
+          void persistCart(nextItems, items);
+        },
+        updateItem(productId: string, quantity: number) {
+          if (!user) {
+            return;
+          }
+
+          const nextItems = items.flatMap((item) => {
             if (item.productId !== productId) {
               return [item];
             }
+
             if (quantity <= 0) {
               return [];
             }
-            return [{ ...item, quantity }];
-          }),
-        );
-      },
-      removeItem(productId: string) {
-        setItems((current) => current.filter((item) => item.productId !== productId));
-      },
-      clearCart() {
-        setItems([]);
-      },
-    };
-  }, [items]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+            return [{ ...item, quantity }];
+          });
+
+          void persistCart(nextItems, items);
+        },
+        removeItem(productId: string) {
+          if (!user) {
+            return;
+          }
+
+          const nextItems = items.filter((item) => item.productId !== productId);
+          void persistCart(nextItems, items);
+        },
+        clearCart() {
+          if (!user) {
+            setItems([]);
+            return;
+          }
+
+          void persistCart([], items);
+        },
+      }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {

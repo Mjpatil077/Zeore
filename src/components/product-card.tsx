@@ -10,12 +10,12 @@ export function ProductCard({
   hoverOverlay?: boolean;
 }) {
   return (
-    <article className="group surface-card p-4">
+    <article className="group surface-card h-full p-3 sm:p-4">
       <Link
         href={`/${product.collection}/${encodeURIComponent(product.category)}/${product.slug}`}
-        className="block"
+        className="flex h-full flex-col"
       >
-        <div className="relative h-72 overflow-hidden rounded-2xl bg-[var(--surface-soft)]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--surface-soft)]">
           {product.image ? (
             <Image
               src={product.image}
@@ -35,14 +35,14 @@ export function ProductCard({
             </div>
           ) : null}
         </div>
-        <div className="mt-5 flex items-start justify-between gap-4">
-          <div>
-            <h3 className="headline text-2xl">{product.name}</h3>
-            <p className="mt-1 text-xs uppercase tracking-[0.15em] text-[var(--text-soft)]">
+        <div className="mt-4 flex flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <h3 className="headline text-[1.8rem] leading-none sm:text-2xl">{product.name}</h3>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.15em] text-[var(--text-soft)] sm:text-xs">
               {product.category} | {product.badge}
             </p>
           </div>
-          <p className="text-sm font-bold uppercase tracking-[0.14em]">
+          <p className="shrink-0 text-sm font-bold uppercase tracking-[0.14em]">
             {formatPrice(product.price)}
           </p>
         </div>

@@ -4,7 +4,6 @@ const footerLinks = [
   { href: "/new-arrivals", label: "New Arrivals" },
   { href: "/men", label: "Men" },
   { href: "/women", label: "Women" },
-  { href: "/login", label: "Login" },
 ];
 
 export function SiteFooter() {
@@ -28,6 +27,20 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+        </div>
+        <div className="lg:col-span-2">
+          <p className="text-sm uppercase tracking-[0.14em] text-[var(--text-soft)]">
+            Crafted by{" "}
+            <a
+              href="https://github.com/Mjpatil077"
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-[var(--text)] transition hover:text-[var(--brand)]"
+            >
+              Mayur Patil
+            </a>{" "}
+            &copy; 2026
+          </p>
         </div>
       </div>
     </footer>

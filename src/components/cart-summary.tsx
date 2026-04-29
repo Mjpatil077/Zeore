@@ -14,8 +14,8 @@ export function CartSummary() {
 
   if (lineItems.length === 0) {
     return (
-      <div className="surface-card p-8">
-        <p className="text-sm leading-8 text-[var(--text-soft)]">
+      <div className="surface-card p-6 sm:p-8">
+        <p className="text-sm leading-7 text-[var(--text-soft)] sm:leading-8">
           Your cart is empty. Start from the{" "}
           <Link href="/new-arrivals" className="font-bold text-[var(--text)]">
             new arrivals
@@ -32,9 +32,9 @@ export function CartSummary() {
         {lineItems.map(({ item, product }) => (
           <article
             key={product.id}
-            className="surface-card grid gap-4 p-4 md:grid-cols-[150px_1fr]"
+            className="surface-card grid gap-4 p-4 sm:p-5 md:grid-cols-[150px_1fr]"
           >
-            <div className="relative h-40 overflow-hidden rounded-xl bg-[var(--surface-soft)]">
+            <div className="relative h-40 overflow-hidden rounded-xl bg-[var(--surface-soft)] sm:h-48 md:h-40">
               {product.image ? (
                 <Image
                   src={product.image}
@@ -44,19 +44,19 @@ export function CartSummary() {
                 />
               ) : null}
             </div>
-            <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-              <div>
+            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div className="min-w-0">
                 <p className="kicker">{product.collection.replace("-", " ")}</p>
-                <h2 className="headline mt-2 text-3xl">{product.name}</h2>
+                <h2 className="headline mt-2 text-[2rem] sm:text-3xl">{product.name}</h2>
                 <p className="mt-2 text-sm text-[var(--text-soft)]">
                   {product.color} | {product.fit}
                 </p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2 md:text-right">
                 <p className="text-sm font-bold uppercase tracking-[0.15em]">
                   {formatPrice(product.price)}
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 md:justify-end">
                   <button
                     type="button"
                     onClick={() => updateItem(product.id, item.quantity - 1)}
@@ -76,7 +76,7 @@ export function CartSummary() {
                 <button
                   type="button"
                   onClick={() => removeItem(product.id)}
-                  className="text-xs uppercase tracking-[0.18em] text-[var(--text-soft)]"
+                  className="text-left text-xs uppercase tracking-[0.18em] text-[var(--text-soft)] md:text-right"
                 >
                   Remove
                 </button>
@@ -86,7 +86,7 @@ export function CartSummary() {
         ))}
       </div>
 
-      <aside className="surface-card h-fit p-6">
+      <aside className="surface-card h-fit p-5 sm:p-6">
         <p className="kicker">Summary</p>
         <div className="mt-6 space-y-4 text-sm">
           <div className="flex items-center justify-between">
